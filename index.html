@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>نی — استودیوی کتاب و شعر</title>
+  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- دکمه همبرگری ثابت در بالا راست -->
+  <button type="button" class="hamburger-top-right-btn no-print" id="hamburgerMenuBtn"
+          onclick="toggleSideDrawer()" title="منوی اصلی" aria-label="باز کردن منوی کناری">
+    ☰
+  </button>
+
+  <!-- منوی کناری کشویی از سمت راست -->
+  <div id="sideDrawerBackdrop" class="side-drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="منوی کناری">
+    <aside class="side-drawer-panel" id="sideDrawerPanel">
+      <div class="side-drawer-header">
+        <strong style="color:var(--accent); font-size:0.95rem;">منوی استودیوی «نی»</strong>
+        <button type="button" class="icon-btn compact-btn" onclick="closeSideDrawer()">✕ بستن</button>
+      </div>
+
+      <!-- ۱. دکمه شب و روز در ابتدای منوی کناری -->
+      <button type="button" class="side-menu-btn" id="drawerThemeBtn" onclick="toggleTheme()">
+        <span id="drawerThemeLabel">حالت شب / روز</span>
+        <span id="drawerThemeIcon">🌙</span>
+      </button>
+
+      <!-- ۲. راهنما -->
+      <button type="button" class="side-menu-btn" id="sideBtn-help" onclick="toggleSideSection('help')">
+        <span>راهنما</span>
+        <span>📘</span>
+      </button>
+
+      <!-- ۳. تنظیمات و هدر (بازشونده درون منوی کناری) -->
+      <button type="button" class="side-menu-btn" id="sideBtn-settings" onclick="toggleSideSection('settings')">
+        <span>تنظیمات و هدر</span>
+        <span>⚙️</span>
+      </button>
+
+      <!-- ۴. تماس با ما -->
+      <button type="button" class="side-menu-btn" id="sideBtn-contact" onclick="toggleSideSection('contact')">
+        <span>تماس با ما</span>
+        <span>✉️</span>
+      </button>
+
+      <!-- محتوای بازشونده راهنما -->
+      <div id="sideSection-help" class="side-subpanel hidden"></div>
+
+      <!-- محتوای بازشونده تنظیمات و هدر -->
+      <div id="sideSection-settings" class="side-subpanel hidden"></div>
+
+      <!-- محتوای بازشونده تماس با ما -->
+      <div id="sideSection-contact" class="side-subpanel hidden">
+        <div style="font-weight:700; color:var(--accent); margin-bottom:8px;">تماس با ما</div>
+
+        <div class="creator-contact-card" style="display:flex; align-items:center; gap:10px; padding:8px; border-radius:10px; border:1px solid var(--border); background:var(--bg-soft); margin-bottom:8px;">
+          <img id="creatorAvatarImg"
+               src="ALI-NASIRI.jpg"
+               data-ext-idx="0"
+               alt="عکس سازنده — علی نصیری"
+               style="width:54px; height:54px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); flex-shrink:0;"
+               onerror="const exts=['ALI-NASIRI.jpg','ALI-NASIRI.png','ALI-NASIRI.webp','ALI-NASIRI.jpeg']; let i=Number(this.dataset.extIdx||0)+1; if(i<exts.length){ this.dataset.extIdx=String(i); this.src=exts[i]; } else { this.style.display='none'; const fb=document.getElementById('creatorAvatarFallback'); if(fb) fb.style.display='flex'; }">
+          <div id="creatorAvatarFallback"
+               aria-hidden="true"
+               style="display:none; width:54px; height:54px; border-radius:50%; align-items:center; justify-content:center; background:var(--accent); color:#fff; font-weight:700; font-size:1.15rem; flex-shrink:0;">
+            ع.ن
+          </div>
+          <div style="line-height:1.6;">
+            <div style="font-weight:700; color:var(--text-main); font-size:0.9rem;">علی نصیری</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">سازنده نرم‌افزار شعر و کتاب «نی»</div>
+          </div>
+        </div>
+
+        <div style="color:var(--text-muted); line-height:1.8;">
+          <div>تلگرام: <a href="https://t.me/pvmyan" target="_blank" rel="noopener" style="color:var(--accent);">t.me/pvmyan</a></div>
+          <div>ایتا: <a href="https://eitaa.com/Alin100" target="_blank" rel="noopener" style="color:var(--accent);">eitaa.com/Alin100</a></div>
+          <div>اینستاگرام: <a href="https://instagram.com/ali__nasiri100" target="_blank" rel="noopener" style="color:var(--accent);">@ali__nasiri100</a></div>
+          <div>ایمیل: <a href="mailto:vaheban@gmail.com" style="color:var(--accent);">vaheban@gmail.com</a></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <button type="button" class="icon-btn primary exit-seclusion" onclick="toggleSeclusion()">خروج از خلوت شاعر</button>
+
+  <button type="button" class="header-reopen-btn" id="headerReopenBtn" onclick="toggleHeaderVisibility()" title="نمایش هدر" aria-label="نمایش هدر">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <header class="topbar has-header-banner" id="mainHeader">
+    <img class="header-banner-img" src="1796324867558.jpg" alt="بنر برنامه نی" onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='jpg.1796324867558';}else{this.style.display='none';}">
+    <button type="button" class="header-toggle-mini" onclick="toggleHeaderVisibility()" title="پنهان کردن هدر" aria-label="پنهان کردن هدر">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <nav class="nav-strip" aria-label="ناوبری بالا">
+    <button type="button" class="nav-chip" data-tab="book" onclick="switchTab('book', this)">📖 نمای کتاب و صفحات</button>
+    <button type="button" class="nav-chip" data-tab="toc" onclick="switchTab('toc', this)">📑 فهرست و مدیریت کتاب</button>
+    <button type="button" class="nav-chip" data-tab="tools" onclick="switchTab('tools', this)">🎼 عروض، هجا و پشتیبان</button>
+  </nav>
+
+  <main class="container">
+
+    <section id="tab-write">
+
+      <!-- زیرتب مستقل «دفتر» -->
+      <div id="write-sub-notebook" class="panel write-subcard hidden">
+        <div id="notebookNewLayoutRoot">
+          <div class="notebook-toolbar" dir="rtl" role="toolbar" aria-label="نوار ابزار دفتر"
+               style="display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:6px 4px; margin-bottom:10px; border-bottom:1px solid var(--border);">
+            <button type="button" class="icon-btn compact-btn" style="flex:0 0 auto;" onclick="notebookOpenFile()" title="باز کردن فایل">📂</button>
+            <button type="button" class="icon-btn compact-btn" style="flex:0 0 auto;" onclick="notebookNewDoc()" title="سند جدید">📄</button>
+            <button type="button" class="icon-btn compact-btn" style="flex:0 0 auto;" onclick="notebookOpenFile()" title="وارد کردن از فایل">📥</button>
+            <button type="button" class="icon-btn compact-btn" id="notebookVoiceBtn" style="flex:0 0 auto;" onclick="notebookStartVoiceInput()" title="ورودی صوتی">🎙️</button>
+            <button type="button" class="icon-btn compact-btn" style="flex:0 0 auto;" onclick="notebookCut()" title="کات">✂️</button>
+            <button type="button" class="icon-btn compact-btn" style="flex:0 0 auto;" onclick="notebookCopy()" title="کپی">📋</button>
+            <button type="button" class="icon-btn compact-btn" style="flex:0 0 auto;" onclick="notebookPaste()" title="پست">📌</button>
+            <button type="button" class="icon-btn compact-btn" id="notebookUndoBtn" style="flex:0 0 auto;" onclick="notebookUndo()" title="آندو">↩️</button>
+            <button type="button" class="icon-btn compact-btn" id="notebookRedoBtn" style="flex:0 0 auto;" onclick="notebookRedo()" title="ردو">↪️</button>
+            <button type="button" class="icon-btn compact-btn" id="notebookRepeatBtn" style="flex:0 0 auto;" onclick="notebookRepeat()" title="رپیت">🔁</button>
+            <button type="button" class="icon-btn compact-btn" id="notebookTrimBtn" style="flex:0 0 auto;" onclick="toggleNotebookDrawer('trim')" title="قطع چاپ">📖</button>
+            <button type="button" class="icon-btn compact-btn" id="notebookFormBtn" style="flex:0 0 auto;" onclick="toggleNotebookDrawer('form')" title="قالب شعر">🎭</button>
+            <button type="button" class="icon-btn compact-btn" id="notebookMeterBtn" style="flex:0 0 auto;" onclick="toggleNotebookDrawer('meter')" title="بحر">🎼</button>
+          </div>
+
+          <div id="notebookDrawerPanel" class="quick-drawer-panel hidden" style="margin-bottom:10px;">
+            <div id="notebookDrawer-trim" class="quick-drawer-section hidden">
+              <div class="trim-grid" id="notebookTrimGrid"></div>
+            </div>
+            <div id="notebookDrawer-form" class="quick-drawer-section hidden">
+              <div class="quick-chip-list" id="notebookFormChips"></div>
+            </div>
+            <div id="notebookDrawer-meter" class="quick-drawer-section hidden">
+              <div class="quick-chip-list" id="notebookMeterChips"></div>
+            </div>
+          </div>
+
+          <div id="notebookMetaBar" class="draft-stats-mini" style="margin-bottom:8px; display:flex; gap:8px; flex-wrap:wrap;">
+            <span id="notebookTrimBadge">قطع: رقعی</span>
+            <span>•</span>
+            <span id="notebookFormBadge">قالب: غزل</span>
+            <span>•</span>
+            <span id="notebookMeterBadge">بحر: آزاد / نامشخص</span>
+          </div>
+
+          <input type="file" id="notebookFileInput"
+                 accept=".txt,.md,.docx,.rtf,.pdf,text/plain,text/markdown,application/rtf,text/rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                 style="display:none" onchange="notebookHandleFileChange(event)">
+
+          <textarea id="notebookEditorArea" class="poem-editor font-vazirmatn"
+                    oninput="notebookSyncStateFromEditor(); autoGrowEditorArea(this, 12);"
+                    placeholder="متن دفتر را اینجا بنویسید..."></textarea>
+        </div>
+      </div>
+
+      <!-- زیرتب «نگارش» -->
+      <div id="write-sub-editor" class="panel write-subcard editor-panel-clean">
+        <div class="editor-top-bar">
+          <div class="editor-menu-row">
+            <span class="menu-num-badge">1️⃣</span>
+            <div class="editor-quick-actions menu-strip-1" role="toolbar">
+              <button type="button" class="icon-btn compact-btn" data-quick-drawer="trim" id="quickDrawerBtn-trim" onclick="toggleQuickDrawer('trim')">📐 قطع چاپ</button>
+              <button type="button" class="icon-btn compact-btn" data-quick-drawer="form" id="quickDrawerBtn-form" onclick="toggleQuickDrawer('form')">🎭 قالب شعر</button>
+              <button type="button" class="icon-btn compact-btn" data-quick-drawer="font" id="quickDrawerBtn-font" onclick="toggleQuickDrawer('font')">🔤 فونت</button>
+              <button type="button" class="icon-btn compact-btn" data-quick-drawer="fontsize" id="quickDrawerBtn-fontsize" onclick="toggleQuickDrawer('fontsize')">📏 اندازه قلم</button>
+            </div>
+          </div>
+
+          <div class="editor-menu-row">
+            <span class="menu-num-badge">2️⃣</span>
+            <div class="editor-quick-actions menu-strip-2" role="toolbar">
+              <button type="button" class="icon-btn compact-btn" data-quick-drawer="io" id="quickDrawerBtn-io" onclick="toggleQuickDrawer('io')">📥 ورود و تازه</button>
+              <button type="button" class="icon-btn compact-btn" data-quick-drawer="lang" id="quickDrawerBtn-lang" onclick="toggleQuickDrawer('lang')">🌐 زبان اثر</button>
+              <button type="button" class="icon-btn compact-btn" data-quick-drawer="layout" id="quickDrawerBtn-layout" onclick="toggleQuickDrawer('layout')">↔️ چیدمان ابیات</button>
+              <button type="button" class="icon-btn compact-btn" onclick="toggleSeclusion()" title="خلوت شاعر">🕯️</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden" aria-hidden="true">
+          <select id="poemLang" onchange="syncQuickLangUI(); safeCall(livePreviewDraft)">
+            <option value="fa">فارسی</option>
+            <option value="az">ترکی آذربایجانی</option>
+            <option value="bi">دوزبانه (ملمع)</option>
+          </select>
+          <select id="poemForm" onchange="syncQuickFormUI(); safeCall(livePreviewDraft)">
+            <option value="غزل">غزل</option>
+            <option value="مثنوی">مثنوی</option>
+            <option value="رباعی">رباعی</option>
+            <option value="دوبیتی">دوبیتی</option>
+            <option value="قصیده">قصیده</option>
+            <option value="قوشما / بایاتی">قوشما / بایاتی</option>
+            <option value="شعر سپید / آزاد">شعر سپید / آزاد</option>
+          </select>
+          <select id="layoutOverride" onchange="syncQuickLayoutUI(); safeCall(livePreviewDraft)">
+            <option value="auto">خودکار هوشمند</option>
+            <option value="single">اجباری تک‌ردیفه</option>
+            <option value="double">اجباری دوردیفه</option>
+          </select>
+        </div>
+
+        <div id="quickDrawerPanel" class="quick-drawer-panel hidden">
+          <div id="quickDrawer-trim" class="quick-drawer-section hidden">
+            <div class="trim-grid" id="quickTrimGrid"></div>
+          </div>
+          <div id="quickDrawer-form" class="quick-drawer-section hidden">
+            <div class="quick-chip-list" id="quickFormChips"></div>
+          </div>
+          <div id="quickDrawer-font" class="quick-drawer-section hidden">
+            <div class="quick-chip-list">
+              <button type="button" class="icon-btn compact-btn" id="quickFontBtn-vazirmatn" onclick="applyQuickFont('vazirmatn')">وزیرمتن (Vazirmatn)</button>
+              <button type="button" class="icon-btn compact-btn" id="quickFontBtn-nastaliq" onclick="applyQuickFont('nastaliq')">نستعلیق (Nastaliq)</button>
+              <button type="button" class="icon-btn compact-btn" id="quickFontBtn-shekasteh" onclick="applyQuickFont('shekasteh')">نستعلیق شکسته</button>
+            </div>
+          </div>
+          <div id="quickDrawer-fontsize" class="quick-drawer-section hidden">
+            <div class="font-size-controls-row">
+              <div class="font-size-manual-box">
+                <input type="number" id="manualFontSizeInput" min="10" max="42" placeholder="۰"
+                       oninput="applyManualFontSize(this.value)" onchange="applyManualFontSize(this.value)">
+                <span class="font-size-unit">px</span>
+              </div>
+              <div class="font-size-step-btns">
+                <button type="button" class="icon-btn compact-btn" onclick="changeFontSize(-1)">آ-</button>
+                <button type="button" class="icon-btn compact-btn" onclick="changeFontSize(1)">آ+</button>
+                <button type="button" class="icon-btn primary compact-btn" id="applyRecommendedFontBtn" onclick="applyRecommendedFontSize()">✨ اعمال پیشنهادی</button>
+              </div>
+            </div>
+            <div id="smartFontHint" class="smart-font-hint"></div>
+          </div>
+          <div id="quickDrawer-lang" class="quick-drawer-section hidden">
+            <div class="quick-chip-list" id="quickLangChips"></div>
+          </div>
+          <div id="quickDrawer-layout" class="quick-drawer-section hidden">
+            <div class="quick-chip-list" id="quickLayoutChips"></div>
+          </div>
+          <div id="quickDrawer-io" class="quick-drawer-section hidden">
+            <div class="quick-chip-list">
+              <button type="button" class="icon-btn compact-btn" onclick="startVoiceInput()" id="voiceBtn">🎙️ صوتی</button>
+              <label class="icon-btn compact-btn" style="margin:0; cursor:pointer;">
+                📂 فایل
+                <input type="file" accept=".txt,.md,.docx,.rtf,.pdf,text/plain,text/markdown,application/rtf,text/rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none" onchange="importFromFile(event)">
+              </label>
+              <button type="button" class="icon-btn compact-btn" onclick="clearEditor()">✨ تازه</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="title-field-compact">
+          <input type="text" id="poemTitle" placeholder="عنوان شعر (مثلاً: غزلِ سحرگاه...)" oninput="safeCall(livePreviewDraft)">
+        </div>
+
+        <textarea id="poemText" class="poem-editor font-vazirmatn"
+          onselect="captureEditorSelection()"
+          onclick="captureEditorSelection()"
+          onkeyup="captureEditorSelection()"
+          oninput="autoGrowEditorArea(this, 10); safeCall(livePreviewDraft)"
+          placeholder="هر سطر را یک مصراع بنویسید..."></textarea>
+
+        <div class="editor-footer-bar">
+          <span id="draftStats" class="draft-stats-mini">۰ مصراع | میانگین هجا: ۰</span>
+          <div class="editor-save-actions">
+            <button type="button" class="icon-btn compact-btn" onclick="copyCurrentDraft()">📋 کپی</button>
+            <button type="button" class="icon-btn primary compact-btn" onclick="savePoemToBook()">💾 ذخیره در کتاب</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- تب «ترتیب» -->
+      <div id="write-sub-formatting" class="panel write-subcard hidden">
+        <div class="panel-title">
+          <span>ترتیب شعرها، فصل‌ها و بخش‌های کتاب</span>
+          <span id="orderSummaryBadge" class="rule-status">۰ شعر در کتاب</span>
+        </div>
+        <div class="setup-banner">
+          <div style="font-weight:700; font-size:0.88rem; color:var(--accent); margin-bottom:8px;">
+            🗂️ بخش یا فصل شعر فعلی (پیش از ذخیره در کتاب)
+          </div>
+          <div class="row" style="margin-bottom:6px;">
+            <div>
+              <label>نام بخش یا فصل</label>
+              <input type="text" id="draftChapterInput" placeholder="مثلاً: غزل‌ها یا رباعیات" oninput="updateDraftChapter(this.value)">
+            </div>
+          </div>
+          <div id="chapterQuickChips" class="quick-chip-list"></div>
+        </div>
+        <div id="orderPoemsList"></div>
+      </div>
+
+      <!-- تب «صفحه» -->
+      <div id="write-sub-page" class="panel write-subcard hidden">
+        <div class="panel-title">
+          <span>تنظیمات صفحه و صفحه‌آرایی کتاب</span>
+          <span class="rule-status" id="liveRuleBadge">چیدمان خودکار: در انتظار متن</span>
+        </div>
+        <div class="page-setting-block">
+          <div class="page-setting-heading">
+            <span>📐 قطع کتاب</span>
+            <span id="activeTrimBadge" style="font-size:0.78rem; color:var(--text-muted);">رقعی</span>
+          </div>
+          <div class="trim-grid" id="trimGrid"></div>
+          <div id="customTrimBox" class="row hidden" style="margin-top:8px;">
+            <div>
+              <label>عرض صفحه سفارشی (میلی‌متر)</label>
+              <input type="number" id="customWidthMm" value="145" min="90" max="260" oninput="updateTrimCustom()">
+            </div>
+            <div>
+              <label>تعداد بیت در هر صفحه</label>
+              <input type="number" id="customCoupletsPerPage" value="10" min="5" max="30" oninput="updateTrimCustom()">
+            </div>
+          </div>
+        </div>
+
+        <div class="page-setting-block">
+          <div class="page-setting-heading"><span>🔤 قلم مناسب شعر و اندازه قلم</span></div>
+          <div class="font-choice-row">
+            <div class="font-choice-card font-vazirmatn" id="choice-vazirmatn" onclick="selectInitialFont('vazirmatn')">
+              <div style="font-size:1.05rem; font-weight:700;">وزیرمتن (Vazirmatn)</div>
+              <small>سایز استاندارد قطع رقعی: ۱۵px</small>
+            </div>
+            <div class="font-choice-card font-nastaliq" id="choice-nastaliq" onclick="selectInitialFont('nastaliq')">
+              <div style="font-size:1.1rem; font-weight:700;">نستعلیق (Nastaliq)</div>
+              <small>سایز استاندارد قطع رقعی: ۱۸px</small>
+            </div>
+            <div class="font-choice-card font-shekasteh" id="choice-shekasteh" onclick="selectInitialFont('shekasteh')">
+              <div style="font-size:1.1rem; font-weight:700;">نستعلیق شکسته</div>
+              <small>پیشنهادی قطع رقعی: ۲۰px</small>
+            </div>
+          </div>
+
+          <div class="font-size-controls-row" style="margin-top:8px;">
+            <div class="font-size-manual-box">
+              <input type="number" id="pageTabFontSizeInput" min="10" max="42" placeholder="۰"
+                     oninput="applyManualFontSize(this.value)" onchange="applyManualFontSize(this.value)">
+              <span class="font-size-unit">px</span>
+            </div>
+            <div class="font-size-step-btns">
+              <button type="button" class="icon-btn compact-btn" onclick="changeFontSize(-1)">آ-</button>
+              <button type="button" class="icon-btn compact-btn" onclick="changeFontSize(1)">آ+</button>
+              <button type="button" class="icon-btn primary compact-btn" id="pageTabRecommendedFontBtn" onclick="applyRecommendedFontSize()">✨ اعمال پیشنهادی</button>
+            </div>
+          </div>
+          <div id="pageTabSmartFontHint" class="smart-font-hint"></div>
+        </div>
+
+        <div class="page-setting-block">
+          <div class="page-setting-heading">
+            <span>↕️ فاصله خطوط</span>
+            <span id="lineHeightValueLabel" class="rule-status">۱.۸۵</span>
+          </div>
+          <input type="range" id="lineHeightRange" min="1.3" max="2.8" step="0.05" value="1.85" oninput="updateLineHeight(this.value)">
+          <div class="quick-chip-list" style="margin-top:8px;">
+            <button type="button" class="icon-btn compact-btn" onclick="updateLineHeight(1.6)">فشرده (۱.۶)</button>
+            <button type="button" class="icon-btn compact-btn" onclick="updateLineHeight(1.85)">متعادل (۱.۸۵)</button>
+            <button type="button" class="icon-btn compact-btn" onclick="updateLineHeight(2.2)">باز / نستعلیق (۲.۲)</button>
+          </div>
+        </div>
+
+        <div class="page-setting-block">
+          <div class="page-setting-heading"><span>↔️ تراز مصرع‌ها یا ابیات</span></div>
+          <div class="quick-chip-list" id="pageAlignChips"></div>
+        </div>
+      </div>
+
+      <!-- تب «مرور» -->
+      <div id="write-sub-review" class="panel write-subcard hidden">
+        <div class="panel-title">
+          <span>نمایش واقعی و ورق‌زدنی کتاب</span>
+          <span id="previewMeta" style="font-size:0.8rem; color:var(--text-muted);"></span>
+        </div>
+        <div class="review-mode-bar">
+          <div class="quick-chip-list" id="reviewScopeChips">
+            <button type="button" class="icon-btn compact-btn active-quick-chip" id="reviewScopeBtn-book" onclick="setReviewScope('book')">📖 کل کتاب</button>
+            <button type="button" class="icon-btn compact-btn" id="reviewScopeBtn-draft" onclick="setReviewScope('draft')">✍️ پیش‌نویس فعلی</button>
+          </div>
+          <button type="button" class="icon-btn compact-btn primary" onclick="window.print()">🖨️ چاپ</button>
+        </div>
+        <div class="zoom-bar">
+          <span style="font-size:0.8rem; color:var(--text-muted);">بزرگ‌نمایی برگه: <strong id="zoomLabelDraft">۱۰۰٪</strong></span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="icon-btn compact-btn" onclick="changePageZoom(-0.1)">🔍-</button>
+            <button type="button" class="icon-btn compact-btn" onclick="changePageZoom(0.1)">🔍+</button>
+            <button type="button" class="icon-btn compact-btn" onclick="resetPageZoom()">۱۰۰٪</button>
+          </div>
+        </div>
+        <div id="liveDraftPageContainer" class="book-stage"></div>
+        <div class="book-bottom-dock">
+          <div class="dock-nav-row">
+            <div class="arrow-pair">
+              <button type="button" class="emoji-arrow-btn" onclick="stepDraftPage(1)">▶️</button>
+              <button type="button" class="emoji-arrow-btn" onclick="stepDraftPage(-1)">◀️</button>
+            </div>
+            <div class="dynamic-jump-box">
+              <input type="number" id="draftJumpPageInput" min="1" value="1" placeholder="شماره صفحه..." onkeydown="if(event.key==='Enter') jumpDraftPage()">
+              <button type="button" class="go-mini-btn" onclick="jumpDraftPage()">ورق بزن</button>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--text-muted); gap:8px; flex-wrap:wrap;">
+            <span id="draftPageCounter">صفحه ۱ از ۱</span>
+            <button type="button" class="icon-btn compact-btn" onclick="toggleDraftScrollMode()" id="draftScrollModeBtn">📜 نمایش همه برگه‌ها</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- زیرتب «نشر» -->
+      <div id="write-sub-publish" class="panel write-subcard hidden">
+        <div class="panel-title">
+          <span>🖨️ نشر و اشتراک‌گذاری اثر</span>
+          <span class="rule-status">آماده انتشار</span>
+        </div>
+        <div class="publish-option-card">
+          <div class="publish-option-title">🖨️ چاپ و خروجی PDF</div>
+          <div class="publish-option-desc">چاپ یا ذخیره مستقیم صفحات با قطع، فونت، فاصله خطوط و شماره‌صفحه فعلی.</div>
+          <div class="publish-actions-row">
+            <button type="button" class="icon-btn primary compact-btn" onclick="publishPrintBook()">🖨️ چاپ / ذخیره PDF</button>
+          </div>
+        </div>
+        <div class="publish-option-card">
+          <div class="publish-option-title">📖 اشتراک‌گذاری به صورت کتاب کامل دیجیتال</div>
+          <div class="publish-actions-row">
+            <button type="button" class="icon-btn primary compact-btn" onclick="shareDigitalFullBook()">📤 اشتراک‌گذاری کتاب دیجیتال</button>
+            <button type="button" class="icon-btn compact-btn" onclick="downloadDigitalBookHtml()">⬇️ دانلود کتاب دیجیتال (HTML)</button>
+            <button type="button" class="icon-btn compact-btn" onclick="copyDigitalBookText()">📋 کپی متن کامل کتاب</button>
+          </div>
+        </div>
+        <div class="publish-option-card">
+          <div class="publish-option-title">✂️ اشتراک‌گذاری بخش منتخب</div>
+          <div class="row" style="margin-bottom:8px;">
+            <div>
+              <label>منبع بخش منتخب</label>
+              <select id="publishSelectionType" onchange="syncPublishSelectionOptions()">
+                <option value="poem">یک شعر خاص از کتاب</option>
+                <option value="chapter">یک فصل یا بخش موضوعی</option>
+                <option value="draft">پیش‌نویس فعلی در ویرایشگر</option>
+              </select>
+            </div>
+            <div id="publishTargetWrapper">
+              <label id="publishTargetLabel">انتخاب شعر</label>
+              <select id="publishTargetSelect"></select>
+            </div>
+          </div>
+          <div class="publish-actions-row">
+            <button type="button" class="icon-btn primary compact-btn" onclick="shareSelectedSection()">📤 اشتراک‌گذاری بخش منتخب</button>
+            <button type="button" class="icon-btn compact-btn" onclick="copySelectedSection()">📋 کپی بخش منتخب</button>
+            <button type="button" class="icon-btn compact-btn" onclick="downloadSelectedSectionTxt()">⬇️ دانلود بخش (TXT)</button>
+          </div>
+        </div>
+        <div class="publish-option-card" style="margin-bottom:0;">
+          <div class="publish-option-title">📦 سایر فرمت‌های انتشار و انتقال</div>
+          <div class="publish-actions-row">
+            <button type="button" class="icon-btn compact-btn" onclick="exportBookTxt()">📄 دانلود TXT</button>
+            <button type="button" class="icon-btn compact-btn" onclick="exportBookJson()">⬇️ دانلود JSON</button>
+          </div>
+        </div>
+        <div id="publishStatusBox" class="publish-status-box hidden"></div>
+      </div>
+
+    </section>
+
+    <section id="tab-book" class="hidden">
+      <div class="panel no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <strong id="bookHeaderInfo" style="color:var(--accent);">دیوان اشعار</strong>
+            <div id="bookSubInfo" style="font-size:0.82rem; color:var(--text-muted);"></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="icon-btn" onclick="copyWholeBook()">📋 کپی کل کتاب</button>
+            <button type="button" class="icon-btn primary" onclick="window.print()">🖨️ چاپ / PDF</button>
+          </div>
+        </div>
+        <div class="zoom-bar" style="margin-bottom:0;">
+          <span style="font-size:0.8rem; color:var(--text-muted);">بزرگ‌نمایی صفحات کتاب: <strong id="zoomLabelBook">۱۰۰٪</strong></span>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="icon-btn" onclick="changePageZoom(-0.1)">🔍- کوچک‌تر</button>
+            <button type="button" class="icon-btn" onclick="changePageZoom(0.1)">🔍+ بزرگ‌تر</button>
+            <button type="button" class="icon-btn" onclick="resetPageZoom()">۱۰۰٪</button>
+            <button type="button" class="icon-btn" onclick="toggleBookScrollMode()" id="bookScrollModeBtn">📜 حالت اسکرول کل کتاب</button>
+          </div>
+        </div>
+      </div>
+      <div id="fullBookPages" class="book-stage"></div>
+      <div class="book-bottom-dock no-print" id="bookBottomDock">
+        <div class="dock-nav-row">
+          <div class="arrow-pair">
+            <button type="button" class="emoji-arrow-btn" onclick="stepBookPage(1)">▶️</button>
+            <button type="button" class="emoji-arrow-btn" onclick="stepBookPage(-1)">◀️</button>
+          </div>
+          <div class="dynamic-jump-box">
+            <input type="number" id="jumpPageInput" min="1" value="1" placeholder="انتخاب صفحه" onkeydown="if(event.key==='Enter') jumpToPage()">
+            <button type="button" class="go-mini-btn" onclick="jumpToPage()">برو</button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--text-muted);">
+          <span id="bookPageCounter">صفحه ۱ از ۱</span>
+          <span>برای پرش سریع شماره را بنویسید یا Enter بزنید</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-toc" class="hidden">
+      <div class="panel">
+        <div class="panel-title"><span>شناسنامه و تنظیمات کتاب</span></div>
+        <div class="row">
+          <div>
+            <label>نام کتاب / دیوان</label>
+            <input type="text" id="bookTitleInput" oninput="updateBookSettings()">
+          </div>
+          <div>
+            <label>نام شاعر</label>
+            <input type="text" id="poetNameInput" oninput="updateBookSettings()">
+          </div>
+          <div>
+            <label>تزئین هدر و فوتر</label>
+            <select id="ornamentSelect" onchange="updateBookSettings()">
+              <option value="۞">شمسه هشت‌پر (۞)</option>
+              <option value="❧">برگ اسلیمی (❧)</option>
+              <option value="❖">ترنج چهارپر (❖)</option>
+              <option value="—">خط ساده (—)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span>فهرست مطالب خودکار کتاب</span></div>
+        <div id="tocList"></div>
+      </div>
+    </section>
+
+    <section id="tab-tools" class="hidden">
+      <div class="panel">
+        <div class="panel-title"><span>تقطیع هجایی و بررسی وزن مصراع‌های شعر فعلی</span></div>
+        <div id="syllableReport"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span>پشتیبان‌گیری و انتقال کتاب</span></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="icon-btn primary" onclick="exportBookJson()">⬇️ دانلود پشتیبان (JSON)</button>
+          <button type="button" class="icon-btn" onclick="exportBookTxt()">📄 دانلود فایل متنی (TXT)</button>
+          <label class="icon-btn" style="cursor:pointer;">
+            ⬆️ بازیابی از فایل JSON
+            <input type="file" accept=".json" style="display:none" onchange="importBookJson(event)">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section id="independentSettingsSection" class="hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span>🖼️ بنر اصلی برنامه</span>
+          <span class="rule-status" id="settingsActiveHeaderBadge">بنر اصلی</span>
+        </div>
+        <div class="settings-header-grid" id="settingsHeaderGrid"></div>
+      </div>
+      <div id="settingsDynamicCardsSlot"></div>
+    </section>
+
+  </main>
+
+  <nav class="write-bottom-tabs no-print" dir="rtl" aria-label="ناوبری پایین برنامه">
+    <button type="button" class="write-bottom-tab" data-write-sub="notebook" onclick="switchWriteSubTab('notebook', this)">
+      <span>📓</span><span>دفتر</span>
+    </button>
+    <button type="button" class="write-bottom-tab active" data-write-sub="editor" onclick="switchWriteSubTab('editor', this)">
+      <span>✍️</span><span>نگارش</span>
+    </button>
+    <button type="button" class="write-bottom-tab" data-write-sub="formatting" onclick="switchWriteSubTab('formatting', this)">
+      <span>🗂️</span><span>ترتیب</span>
+    </button>
+    <button type="button" class="write-bottom-tab" data-write-sub="page" onclick="switchWriteSubTab('page', this)">
+      <span>📐</span><span>صفحه</span>
+    </button>
+    <button type="button" class="write-bottom-tab" data-write-sub="review" onclick="switchWriteSubTab('review', this)">
+      <span>👁️</span><span>مرور</span>
+    </button>
+    <button type="button" class="write-bottom-tab" data-write-sub="publish" onclick="switchWriteSubTab('publish', this)">
+      <span>🖨️</span><span>نشر</span>
+    </button>
+  </nav>
+
+  <script src="db.js"></script>
+  <script src="config.js"></script>
+  <script src="prosody.js"></script>
+  <script src="prosody-reference.js"></script>
+  <script src="layout.js"></script>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="importer.js"></script>
+  <script src="settings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
